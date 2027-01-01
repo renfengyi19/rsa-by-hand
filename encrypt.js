@@ -16,7 +16,7 @@ export function startEncrypt({ onChange, onDeliver }) {
   const mark = choices($('digits'), DIGITS, choose);
   $('random-digit').addEventListener('click', () => choose(random(DIGITS.slice(2))));
 
-  $('deliver')?.addEventListener('click', () => {
+  $('deliver').addEventListener('click', () => {
     goTo($('decrypt'));
     onDeliver();
   });
