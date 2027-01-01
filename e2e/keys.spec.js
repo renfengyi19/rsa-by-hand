@@ -1,0 +1,55 @@
+import { expect, test } from '@playwright/test';
+
+const prime = (page, n) =>
+  page.getByRole('group', { name: 'Primes below 100' }).getByRole('button', {
+    name: String(n),
+    exact: true,
+  });
+
+test('two primes make a key pair, with the working shown', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#public-key')).toBeHidden();
+  await prime(page, 61).click();
+  await expect(page.locator('#primes-status')).toHaveText('Now pick a second one.');
+  await prime(page, 53).click();
+
+  await expect(page.locator('#keys')).toContainText('n = p × q = 61 × 53 = 3233');
+  await expect(page.locator('#keys')).toContainText('60 × 52 = 3120');
+  await page
+    .getByRole('group', { name: 'Public number e' })
+    .getByText('17', { exact: true })
+    .click();
+  await expect(page.locator('#public-key')).toHaveText('e = 17, n = 3233');
+  await expect(page.locator('#private-key')).toHaveText('d = 2753, n = 3233');
+  await expect(page.locator('#keys')).toContainText('17 × 2753 = 46801 = 15 × 3120 + 1');
+});
+
+test('a pair that is too small is refused, and a third prime replaces the first', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await prime(page, 2).click();
+  await prime(page, 3).click();
+  await expect(page.locator('#primes-status')).toContainText('too small');
+  await expect(page.locator('#public-key')).toBeHidden();
+  await prime(page, 11).click();
+  await expect(prime(page, 2)).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#keys')).toContainText('3 × 11 = 33');
+});
+
+test('random primes always give a key', async ({ page }) => {
+  await page.goto('/');
+  for (let i = 0; i < 10; i++) {
+    await page.getByRole('button', { name: 'Pick two at random' }).click();
+    await expect(page.locator('#private-key')).toHaveText(/^d = \d+, n = \d+$/);
+  }
+});
+
+test('nothing sticks out on a small phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/');
+  await prime(page, 89).click();
+  await prime(page, 97).click();
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBe(320);
+});
