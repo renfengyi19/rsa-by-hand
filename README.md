@@ -7,10 +7,13 @@ calculation is shown on the page.
 
 ## What it shows
 
-1. **Make keys.** Pick two primes below 100, or let chance decide. The page works out n and φ(n),
-   offers values for e, and finds d with the extended Euclidean algorithm.
+1. **Make keys.** Pick two primes below 100, or let chance decide. Work out n and φ(n),
+   then enter your own e. The page checks that gcd(e, φ(n)) = 1 and finds d with the extended
+   Euclidean algorithm.
 2. **Encrypt.** Pick a digit and follow m^e mod n, worked out by repeated squaring.
 3. **Decrypt.** Take the encrypted number along, or type one yourself, and follow c^d mod n.
+
+Each step shows only its formula until you ask for the answer.
 
 This is textbook RSA, for learning only. The primes are tiny and there is no padding, so it protects
 nothing.
