@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { workOut } from './work-out.js';
+import { makeKeys, workOut } from './work-out.js';
 
 const pick = (page, group, n) =>
   page.getByRole('group', { name: group }).getByRole('button', { name: String(n), exact: true });
@@ -9,7 +9,7 @@ test('a digit is encrypted with the public key, step by step', async ({ page }) 
   await expect(page.locator('#digits')).toBeHidden();
   await pick(page, 'Primes below 100', 61).click();
   await pick(page, 'Primes below 100', 53).click();
-  await pick(page, 'Public number e', 17).click();
+  await makeKeys(page, 17);
   await pick(page, 'Digit to encrypt', 5).click();
 
   const section = page.locator('#encrypt');
@@ -27,6 +27,7 @@ test('a digit is encrypted with the public key, step by step', async ({ page }) 
 test('a digit that encrypts to itself is pointed out', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Pick two at random' }).click();
+  await makeKeys(page);
   await pick(page, 'Digit to encrypt', 1).click();
   await workOut(page, 'encrypt');
   await expect(page.locator('#encrypted')).toHaveText('1');

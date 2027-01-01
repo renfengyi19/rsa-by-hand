@@ -51,24 +51,8 @@
         </p>
         <p class="locked">The calculation appears here once you have two primes.</p>
         <div class="work" hidden>
-          <ol class="steps">
-            <li class="group">
-              <ol id="modulus-steps"></ol>
-            </li>
-            <li class="step">
-              <h3>Choose the public number e</h3>
-              <p>
-                Any number works if it shares no factor with φ(n). These are the smallest useful
-                ones. Pick a different one if you like.
-              </p>
-              <div id="exponents" class="choices" role="group" aria-label="Public number e"></div>
-              <p class="sum" id="exponent-note"></p>
-            </li>
-            <li class="group">
-              <ol id="private-steps"></ol>
-            </li>
-          </ol>
-          <div class="keys">
+          <ol id="key-steps" class="steps"></ol>
+          <div class="keys" id="key-pair" hidden>
             <div class="key public">
               <h3>Public key</h3>
               <p class="value" id="public-key"></p>
@@ -79,6 +63,10 @@
               <p class="value" id="private-key"></p>
               <p>Keep it to yourself. Only d can unlock.</p>
             </div>
+            <p id="same-note" class="problem">
+              Here d happens to equal e, so everybody knows the private number too. Go back and try
+              another e, or other primes if there is none.
+            </p>
           </div>
         </div>
       </section>
@@ -88,7 +76,7 @@
         <p class="intro">
           Now be somebody who wants to send you a secret digit. They only need your public key.
         </p>
-        <p class="locked">Make your keys first: <a href="#keys">pick two primes</a>.</p>
+        <p class="locked">Make your <a href="#keys">keys</a> first.</p>
         <div class="work" hidden>
           <div id="digits" class="choices digits" role="group" aria-label="Digit to encrypt"></div>
           <p class="row"><button type="button" id="random-digit">Pick one for me</button></p>

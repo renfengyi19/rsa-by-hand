@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { workOut } from './work-out.js';
+import { makeKeys, workOut } from './work-out.js';
 
 const pick = (page, group, n) =>
   page.getByRole('group', { name: group }).getByRole('button', { name: String(n), exact: true });
@@ -8,6 +8,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
   await pick(page, 'Primes below 100', 61).click();
   await pick(page, 'Primes below 100', 53).click();
+  await makeKeys(page, 7);
   await pick(page, 'Digit to encrypt', 7).click();
   await workOut(page, 'encrypt');
 });

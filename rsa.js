@@ -27,16 +27,43 @@ export function modulus(p, q) {
   return { n: p * q, phi: (p - 1) * (q - 1) };
 }
 
-/**
- * The smallest few values that work as the public exponent e. An e that is one more than a
- * multiple of both p - 1 and q - 1 is valid but leaves every message unchanged, so it is left out.
- */
+/** The divisions of Euclid's algorithm for gcd(a, b). The divisor is null if b is not usable. */
+export function gcdSteps(a, b) {
+  const rows = [];
+  if (!Number.isInteger(b) || b < 1 || b > a) return { rows, divisor: null };
+  while (b > 0) {
+    const remainder = a % b;
+    rows.push({ dividend: a, by: b, quotient: Math.floor(a / b), remainder });
+    [a, b] = [b, remainder];
+  }
+  return { rows, divisor: a };
+}
+
+/** Why e cannot be the public exponent for these primes, or null if it can. */
+export function exponentProblem(e, p, q) {
+  const { phi } = modulus(p, q);
+  if (!Number.isInteger(e) || e <= 1 || e >= phi) {
+    return `Enter a whole number from 2 to ${phi - 1}.`;
+  }
+  const divisor = gcd(e, phi);
+  if (divisor > 1) return `${e} and ${phi} can both be divided by ${divisor}. Try another number.`;
+  if (e % cycle(p, q) === 1) {
+    return `The gcd is fine, but with these primes ${e} leaves every message unchanged. Try another number.`;
+  }
+  return null;
+}
+
+/** Raising to the power 1 + any multiple of this changes nothing, modulo p × q. */
+function cycle(p, q) {
+  return modulus(p, q).phi / gcd(p - 1, q - 1);
+}
+
+/** The smallest few values that work as the public exponent e. */
 export function publicExponents(p, q, limit = 8) {
   const { phi } = modulus(p, q);
-  const cycle = phi / gcd(p - 1, q - 1);
   const found = [];
   for (let e = 3; e < phi && found.length < limit; e += 2) {
-    if (gcd(e, phi) === 1 && e % cycle !== 1) found.push(e);
+    if (!exponentProblem(e, p, q)) found.push(e);
   }
   return found;
 }

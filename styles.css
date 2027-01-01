@@ -228,7 +228,7 @@ h2 span {
   border-color: var(--accent);
 }
 
-/* The calculation. Steps keep counting through the lists nested inside. */
+/* The calculation. */
 .steps {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -238,12 +238,6 @@ h2 span {
 }
 .steps:empty {
   display: none;
-}
-.steps ol {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.4rem;
-  list-style: none;
 }
 .step {
   display: grid;
@@ -330,6 +324,9 @@ tbody tr.off {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 1rem;
+}
+.keys > .problem {
+  grid-column: 1 / -1;
 }
 .key {
   display: grid;

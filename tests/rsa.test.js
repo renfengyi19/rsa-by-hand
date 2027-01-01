@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   PRIMES,
+  exponentProblem,
   gcd,
+  gcdSteps,
   modulus,
   pairProblem,
   power,
@@ -64,4 +66,33 @@ test('the working adds up', () => {
   );
   assert.equal(products.length, 2);
   assert.equal(result, Number(7n ** 13n % 55n));
+});
+
+test('any number that shares no factor with φ(n) is accepted as e, prime or not', () => {
+  assert.equal(exponentProblem(49, 61, 53), null); // 49 = 7 × 7
+  assert.match(exponentProblem(3, 61, 53), /divided by 3/); // although 3 and n = 3233 share none
+  assert.match(exponentProblem(1, 61, 53), /from 2 to 3119/);
+  assert.match(exponentProblem(3120, 61, 53), /from 2 to 3119/);
+  assert.match(exponentProblem(NaN, 61, 53), /whole number/);
+  assert.match(exponentProblem(5, 3, 5), /unchanged/);
+});
+
+test('every accepted e has a d, for every pair of primes', () => {
+  for (const p of PRIMES) {
+    for (const q of PRIMES.filter((other) => other > p && !pairProblem(p, other))) {
+      const { phi } = modulus(p, q);
+      for (let e = 2; e < phi; e++) {
+        if (exponentProblem(e, p, q)) continue;
+        if ((e * privateExponent(e, phi).d) % phi !== 1) assert.fail(`${p}, ${q}, ${e}`);
+      }
+    }
+  }
+});
+
+test('the divisions end at the gcd', () => {
+  const { rows, divisor } = gcdSteps(3120, 15);
+  assert.equal(divisor, 15);
+  assert.deepEqual(rows, [{ dividend: 3120, by: 15, quotient: 208, remainder: 0 }]);
+  assert.equal(gcdSteps(3120, 17).divisor, 1);
+  assert.equal(gcdSteps(3120, NaN).divisor, null);
 });

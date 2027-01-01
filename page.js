@@ -2,11 +2,6 @@
 
 export const $ = (id) => document.getElementById(id);
 
-/** One numbered step: what happens, why, and the working. */
-export function step(title, why, working) {
-  return `<li class="step"><h3>${title}</h3><p>${why}</p>${working}</li>`;
-}
-
 export const sum = (html) => `<p class="sum">${html}</p>`;
 
 export function table(caption, headings, rows) {
