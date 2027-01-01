@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Make an RSA key from two small primes, then encrypt and decrypt a digit with every step shown."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><g fill='none' stroke='%23ff7d66' stroke-width='2.4'><circle cx='5' cy='8' r='3'/><path d='M8 8h7M13 8v3'/></g></svg>"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="main.js"></script>
+    <title>RSA by hand</title>
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <h1>RSA by hand</h1>
+        <p>
+          Make a real key pair out of two small primes, lock a digit with it, and unlock it again.
+          Every calculation is shown, and none needs more than a pocket calculator.
+        </p>
+        <nav aria-label="Parts">
+          <a href="#keys"><b>1</b> Make keys</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="keys">
+        <h2><span>1</span> Make your keys</h2>
+        <p class="intro">
+          RSA starts with two secret prime numbers. Pick any two below 100, or let chance decide.
+        </p>
+        <div class="picked" aria-hidden="true">
+          <span>p = <b id="p">?</b></span>
+          <span>q = <b id="q">?</b></span>
+        </div>
+        <div id="primes" class="choices primes" role="group" aria-label="Primes below 100"></div>
+        <p class="row">
+          <button type="button" id="random-primes" class="primary">Pick two at random</button>
+          <span id="primes-status" role="status"></span>
+        </p>
+        <p class="locked">The calculation appears here once you have two primes.</p>
+        <div class="work" hidden>
+          <ol class="steps">
+            <li class="group">
+              <ol id="modulus-steps"></ol>
+            </li>
+            <li class="step">
+              <h3>Choose the public number e</h3>
+              <p>
+                Any number works if it shares no factor with φ(n). These are the smallest useful
+                ones. Pick a different one if you like.
+              </p>
+              <div id="exponents" class="choices" role="group" aria-label="Public number e"></div>
+              <p class="sum" id="exponent-note"></p>
+            </li>
+            <li class="group">
+              <ol id="private-steps"></ol>
+            </li>
+          </ol>
+          <div class="keys">
+            <div class="key public">
+              <h3>Public key</h3>
+              <p class="value" id="public-key"></p>
+              <p>Give it to everybody. It can only lock.</p>
+            </div>
+            <div class="key private">
+              <h3>Private key</h3>
+              <p class="value" id="private-key"></p>
+              <p>Keep it to yourself. Only d can unlock.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside>
+        <h2>How is this different from real RSA?</h2>
+        <ul>
+          <li>
+            <b>The size of the primes.</b> Anyone can split a small n back into p and q, and then
+            work out d. Real primes have more than 300 digits, and nobody knows a practical way to
+            split their product with today’s computers.
+          </li>
+          <li>
+            <b>Padding.</b> Here, a digit always encrypts to the same number, so an attacker could
+            simply try all ten. Real RSA mixes random data into each message first.
+          </li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer>
+      <a href="https://renfengyi19.github.io/">Fengyi Ren</a>
+      <a href="https://github.com/renfengyi19/rsa-by-hand">Source</a>
+    </footer>
+  </body>
+</html>
