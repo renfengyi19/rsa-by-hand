@@ -1,5 +1,6 @@
-import { $, step, sum, unlock } from './page.js';
+import { $, sum, unlock } from './page.js';
 import { powerSteps } from './power-steps.js';
+import { focus, walkthrough } from './walkthrough.js';
 
 /** Part 3: open a number with the private key. */
 export function startDecrypt() {
@@ -34,20 +35,26 @@ export function startDecrypt() {
 
   function show(value) {
     const { d, n } = keys;
-    const { html, result } = powerSteps(value, d, n);
-    $('decrypt-steps').innerHTML =
-      step(
-        'Put the number into the formula',
-        'It is the same calculation as before, but with the private d instead of the public e.',
-        sum(`m = c<sup>d</sup> mod n = ${value}<sup>${d}</sup> mod ${n}`),
-      ) + html;
+    const { steps, result } = powerSteps(value, d, n);
+    const formula = () => ({
+      title: 'Put the number into the formula',
+      why: 'It is the same calculation as before, but with the private d instead of the public e.',
+      question: sum('m = c<sup>d</sup> mod n'),
+      answer: sum(`m = c<sup>d</sup> mod n = ${value}<sup>${d}</sup> mod ${n}`),
+    });
+    walkthrough($('decrypt-steps'), [formula, ...steps], { onDone: () => finish(value, result) });
+  }
+
+  function finish(value, result) {
+    const { e, d } = keys;
     $('decrypted').textContent = result;
     $('decrypt-note').textContent =
       value === sent.encrypted
-        ? `That is the digit you encrypted. Raising to the power ${keys.e} and then to the power ` +
+        ? `That is the digit you encrypted. Raising to the power ${e} and then to the power ` +
           `${d} brings every number back to where it started.`
         : `You received ${sent.encrypted}, not ${value}, so this is not your digit.`;
     $('decrypt-result').hidden = false;
+    focus($('decrypt-result'));
   }
 
   return {
