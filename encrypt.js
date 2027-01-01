@@ -1,5 +1,6 @@
-import { $, choices, goTo, random, step, sum, unlock } from './page.js';
+import { $, choices, goTo, random, sum, unlock } from './page.js';
 import { powerSteps } from './power-steps.js';
+import { focus, walkthrough } from './walkthrough.js';
 
 const DIGITS = Array.from({ length: 10 }, (_, digit) => digit);
 
@@ -24,27 +25,36 @@ export function startEncrypt({ onChange, onDeliver }) {
   function update() {
     mark(digit);
     unlock(section, keys !== null);
-    const ready = keys !== null && digit !== null;
-    $('encrypt-result').hidden = !ready;
-    if (!ready) {
+    undo();
+    if (keys === null || digit === null) {
       $('encrypt-steps').replaceChildren();
-      onChange(null);
       return;
     }
     const { e, n } = keys;
-    const { html, result } = powerSteps(digit, e, n);
-    $('encrypt-steps').innerHTML =
-      step(
-        'Put your digit into the formula',
-        `“mod ${n}” means: divide by ${n} and keep only the remainder.`,
-        sum(`c = m<sup>e</sup> mod n = ${digit}<sup>${e}</sup> mod ${n}`),
-      ) + html;
+    const { steps, result } = powerSteps(digit, e, n);
+    const formula = () => ({
+      title: 'Put your digit into the formula',
+      why: `“mod ${n}” means: divide by ${n} and keep only the remainder.`,
+      question: sum('c = m<sup>e</sup> mod n'),
+      answer: sum(`c = m<sup>e</sup> mod n = ${digit}<sup>${e}</sup> mod ${n}`),
+    });
+    walkthrough($('encrypt-steps'), [formula, ...steps], { onDone: () => finish(result) });
+  }
+
+  function undo() {
+    $('encrypt-result').hidden = true;
+    onChange(null);
+  }
+
+  function finish(result) {
     $('encrypted').textContent = result;
     $('encrypt-note').textContent =
       result === digit
         ? `This is a weak spot of plain RSA: ${digit} encrypts to itself with this key. Real RSA ` +
           'mixes in random padding first. Try another digit too.'
         : `Anyone may see ${result}. To read your digit, they need the private number d.`;
+    $('encrypt-result').hidden = false;
+    focus($('encrypt-result'));
     onChange({ digit, encrypted: result });
   }
 

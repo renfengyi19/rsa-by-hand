@@ -21,6 +21,7 @@ Plain HTML, CSS and JavaScript, with no libraries and no build step.
 
 - [`rsa.js`](rsa.js): the maths, with no knowledge of the page. Each function returns its working.
 - [`keys.js`](keys.js), [`encrypt.js`](encrypt.js), [`decrypt.js`](decrypt.js): the three parts
+- [`walkthrough.js`](walkthrough.js): steps that show their working only when asked
 - [`power-steps.js`](power-steps.js): the steps of a modular power, which encrypting and decrypting
   share
 - [`page.js`](page.js): helpers for building the page
