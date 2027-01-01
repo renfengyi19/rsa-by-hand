@@ -27,6 +27,7 @@
         <nav aria-label="Parts">
           <a href="#keys"><b>1</b> Make keys</a>
           <a href="#encrypt"><b>2</b> Encrypt</a>
+          <a href="#decrypt"><b>3</b> Decrypt</a>
         </nav>
       </div>
     </header>
@@ -94,6 +95,34 @@
             <p>Your encrypted digit is</p>
             <p class="answer" id="encrypted"></p>
             <p id="encrypt-note"></p>
+            <button type="button" id="deliver" class="primary">Take it to the decrypt part</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="decrypt">
+        <h2><span>3</span> Decrypt it</h2>
+        <p class="intro">
+          You are the owner of the keys again, and a number has arrived. Open it with your private
+          key.
+        </p>
+        <p class="locked">Nothing has arrived yet: <a href="#encrypt">encrypt a digit</a> first.</p>
+        <div class="work" hidden>
+          <p>Your private key: <b id="decrypt-key"></b></p>
+          <form id="decrypt-form" novalidate>
+            <label for="received">Encrypted number</label>
+            <div class="row">
+              <input id="received" type="number" inputmode="numeric" min="0" autocomplete="off" />
+              <button class="primary">Decrypt</button>
+              <button type="button" id="use-sent">Use the one I received</button>
+            </div>
+            <p id="decrypt-status" class="problem" role="alert"></p>
+          </form>
+          <ol id="decrypt-steps" class="steps"></ol>
+          <div id="decrypt-result" class="result" role="status" hidden>
+            <p>The decrypted digit is</p>
+            <p class="answer" id="decrypted"></p>
+            <p id="decrypt-note"></p>
           </div>
         </div>
       </section>
