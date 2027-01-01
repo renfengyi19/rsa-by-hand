@@ -26,6 +26,7 @@
         </p>
         <nav aria-label="Parts">
           <a href="#keys"><b>1</b> Make keys</a>
+          <a href="#encrypt"><b>2</b> Encrypt</a>
         </nav>
       </div>
     </header>
@@ -75,6 +76,24 @@
               <p class="value" id="private-key"></p>
               <p>Keep it to yourself. Only d can unlock.</p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="encrypt">
+        <h2><span>2</span> Encrypt a digit</h2>
+        <p class="intro">
+          Now be somebody who wants to send you a secret digit. They only need your public key.
+        </p>
+        <p class="locked">Make your keys first: <a href="#keys">pick two primes</a>.</p>
+        <div class="work" hidden>
+          <div id="digits" class="choices digits" role="group" aria-label="Digit to encrypt"></div>
+          <p class="row"><button type="button" id="random-digit">Pick one for me</button></p>
+          <ol id="encrypt-steps" class="steps"></ol>
+          <div id="encrypt-result" class="result" role="status" hidden>
+            <p>Your encrypted digit is</p>
+            <p class="answer" id="encrypted"></p>
+            <p id="encrypt-note"></p>
           </div>
         </div>
       </section>
