@@ -1,0 +1,17 @@
+{
+  "name": "rsa-by-hand",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Make an RSA key from two small primes, then encrypt and decrypt a digit with every step shown",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "playwright test",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "prettier": "^3.10.3"
+  }
+}
