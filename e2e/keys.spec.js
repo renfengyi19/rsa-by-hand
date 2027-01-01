@@ -53,3 +53,15 @@ test('nothing sticks out on a small phone', async ({ page }) => {
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(width).toBe(320);
 });
+
+test('a click before the page is ready is not lost', async ({ page }) => {
+  await page.route('**/keys.js', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    await route.continue();
+  });
+  await page.goto('/', { waitUntil: 'commit' });
+  const button = page.getByRole('button', { name: /at random/ });
+  await expect(button).toBeDisabled();
+  await button.click(); // waits until it is enabled
+  await expect(page.locator('#private-key')).toHaveText(/^d = \d+/);
+});
