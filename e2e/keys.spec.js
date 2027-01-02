@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { enterE, makeKeys } from './work-out.js';
+import { enterE, makeKeys, workOut } from './work-out.js';
 
 const prime = (page, n) =>
   page.getByRole('group', { name: 'Primes below 100' }).getByRole('button', {
@@ -70,6 +70,27 @@ test('a pair that is too small is refused, and a third prime replaces the first'
   await makeKeys(page, 3);
   await expect(page.locator('#keys')).toContainText('3 × 11 = 33');
   await expect(page.locator('#same-note')).toBeHidden();
+});
+
+test('a prime can be put back, and then the steps go away', async ({ page }) => {
+  await page.goto('/');
+  await prime(page, 61).click();
+  await prime(page, 53).click();
+  await expect(page.locator('#key-steps .step')).toHaveCount(1);
+  await prime(page, 61).click();
+  await expect(prime(page, 61)).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#primes-status')).toHaveText('Now pick a second one.');
+  await expect(page.locator('#keys .work')).toBeHidden();
+});
+
+test('an e that would leave every message as it is gets refused', async ({ page }) => {
+  await page.goto('/');
+  await prime(page, 3).click();
+  await prime(page, 5).click();
+  await workOut(page, 'keys');
+  await enterE(page, 5); // gcd(5, 8) = 1, but every m⁵ mod 15 is m again
+  await expect(page.locator('#key-steps')).toContainText('leaves every message unchanged');
+  await expect(page.locator('#key-steps .step')).toHaveCount(3);
 });
 
 test('random primes always give a key', async ({ page }) => {
